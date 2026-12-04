@@ -111,7 +111,7 @@ public class AppointmentService {
         // 先占号源：UPDATE 会对排班行加写锁，同一时段的并发预约在这里串行化，
         // 之后的重复预约判断与取号都不会互相踩踏。
         int reserved = scheduleRepository.reserve(schedule.getId());
-        if (reserved == 0 && schedule.getBooked() > schedule.getCapacity()) {
+        if (reserved == 0) {
             throw BizException.conflict(40901, "该时段号源已满，请选择其他时段");
         }
         boolean sameSlot = appointmentRepository
