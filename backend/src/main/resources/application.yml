@@ -1,0 +1,47 @@
+server:
+  port: 8081
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: pawcare
+  datasource:
+    url: jdbc:h2:file:./data/pawcare;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      # 安全默认：数据库控制台关闭。需要查看数据时用 dev profile 启动：
+      #   java -jar target\pawcare.jar --spring.profiles.active=dev
+      enabled: false
+      path: /h2-console
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+app:
+  jwt:
+    # 生产环境请通过环境变量注入至少 32 字符的随机密钥；
+    # 留空时首次启动会在 data/.jwt-secret 生成并持久化一个随机密钥。
+    secret: ${APP_JWT_SECRET:}
+    secret-file: ${APP_JWT_SECRET_FILE:./data/.jwt-secret}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:7200000}
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  reminder:
+    # 每日提醒任务：复诊提醒提前天数、就诊提醒提前天数
+    follow-up-days: 3
+    visit-days: 1
+
+logging:
+  level:
+    com.pawcare: INFO
+    org.springframework.security: WARN

@@ -1,0 +1,34 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/pawcare?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:pawcare}
+    password: ${DB_PASSWORD:pawcare123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  h2:
+    console:
+      enabled: false
+  jackson:
+    time-zone: Asia/Shanghai
+
+app:
+  jwt:
+    # 生产环境必须注入随机密钥（>=32 字符）；未配置时回退到 data/.jwt-secret 本地文件。
+    secret: ${APP_JWT_SECRET:${JWT_SECRET:}}
+    secret-file: ${APP_JWT_SECRET_FILE:/app/data/.jwt-secret}
+    expiration-ms: ${JWT_EXPIRATION_MS:7200000}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:https://your-domain.example.com}
+
+logging:
+  level:
+    com.pawcare: INFO
