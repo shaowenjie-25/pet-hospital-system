@@ -1,0 +1,21 @@
+# 构建产物与本地数据库（jar 可随时用 scripts/build.py 重新构建）
+backend/target/
+backend/data/
+
+# 临时目录
+build/
+.edge-profile*/
+*.log
+*.tmp
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
