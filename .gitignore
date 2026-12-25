@@ -35,3 +35,6 @@ __pycache__/
 
 # E2B 部署密钥（切勿提交）
 deploy/e2b/e2b.env
+
+# IDE 本地配置
+pawcare.code-workspace

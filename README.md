@@ -1,5 +1,11 @@
 # 宠康 PawCare · 宠物医院管理系统
 
+> **🌐 在线演示（已部署云服务器）**：<https://80-i992bk10p8wdzvt9jz5pn.e2b.app>
+> 演示账号：`user/user123`（主人）· `vet1/vet123`（医生）· `admin/admin123`（管理员）
+> 说明：部署于 E2B 云沙箱，1 小时无访问自动暂停，再次打开链接即自动唤醒。部署脚本与文档见 [deploy/e2b](deploy/e2b/README.md)。
+>
+> **📦 远程仓库**：[Gitee](https://gitee.com/shaw-wenjie/pet-hospital-system) · [GitHub](https://github.com/shaowenjie-25/pet-hospital-system)
+
 基于 **Spring Boot 3.5 + H2/MySQL + 原生 ES Module 前端** 的宠物医院三端一体系统，课程设计（大作业）项目。
 界面采用白底 + 青绿主色 + 暖橙点缀的设计系统，主人端为移动优先布局，医生端与管理端为桌面布局。
 
